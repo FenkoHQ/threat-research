@@ -1,0 +1,16 @@
+**
+!pyproject.toml
+!stage1/
+!stage1/**/
+!stage1/**/*.py
+!stage1/**/*.json
+!stage2/
+!stage2/**/
+!stage2/**/*.py
+!stage2/config/*.json
+!stage2/devirt/Program.cs
+!stage2/devirt/Extract.csproj
+!detection/
+!detection/**/
+!detection/**/*.yar
+!detection/**/*.yml

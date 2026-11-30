@@ -1,0 +1,21 @@
+{
+  "overrides": {
+    "0": "NOP", "40": "PUSH0", "41": "RET", "55": "JZ", "56": "LDELEM",
+    "59": "LDLEN", "63": "LDLOC", "64": "SKIP1", "77": "SKIP1B", "93": "MOD",
+    "107": "NOP", "108": "SUB", "111": "SKIP1B", "119": "XOR5A",
+    "133": "ADD", "134": "PUSH_I32", "141": "NATIVE", "150": "XOR",
+    "174": "NOP", "177": "XOR5A", "190": "PUSH_I8", "209": "JMP",
+    "214": "STELEM", "224": "SKIP1", "242": "SKIP1B", "255": "STLOC"
+  },
+  "fallback_by_opcode_mod_6": ["XOR5A", "POP_SOFT", "SKIP1", "NOP", "PUSH0", "SKIP1B"],
+  "native": {
+    "0": "load_payload_res",
+    "1": "self_bytes_with_table",
+    "2": "new_bytes_div4",
+    "3": "read_i32",
+    "4": "empty_bytes",
+    "5": "xor_fold_key_and_return_assembly_bytes",
+    "6": "decrypt_strtab",
+    "7": "utf8_strings"
+  }
+}

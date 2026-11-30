@@ -1,0 +1,16 @@
+{
+  "first_day": "2026-11-01",
+  "last_day": "2027-02-28",
+  "profiles": {
+    "WriterProxy": {
+      "sample_sha256": "6701b55ab0ce465b52e8b45361f42327dddb09b470a36a3c7a8e981a9e65a868",
+      "static_config_sha256": "a25ecbeff4094b61fb2f0bca7de2def79252e1281f7fc0c0484cc2ec376bbe56",
+      "daily_rotation_sha256": "7102475fabb53e3b1e60d08ce2a22d99cfab1b73e449fdfd3b8422468b07efea"
+    },
+    "DepartmentStore": {
+      "sample_sha256": "0f6f378089189ed64eeb904f36ff7c0e144b99984a114029e997f8bcbfc8caf9",
+      "static_config_sha256": "7f95c4de1d08b2778c2f7bb2703914b3b32a636109dd841b36ffa116046a1e35",
+      "daily_rotation_sha256": "13c1ab82831888e24dab83c675cb2b9eb2f61033626c22732084d0ad9a8513b5"
+    }
+  }
+}

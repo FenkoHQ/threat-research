@@ -1,0 +1,30 @@
+{
+  "overrides_in_il_order": [
+    ["NOP", ""], ["DROP_IF_TWO", ""], ["PUSH_ZERO_GUARDED", ""],
+    ["PUSH_I8", "b"], ["PEEK_IDENTITY", ""], ["SUB_I32", ""],
+    ["BYTE_GET", ""], ["ADD_I32", ""], ["PUSH_I32", "i"],
+    ["JUMP", "h"], ["SKIP_IF_ROOM", ""], ["NATIVE", "B"],
+    ["RETURN", ""], ["BYTE_SET", ""], ["PUSH_ZERO_GUARDED", ""],
+    ["REM_I32", ""], ["BYTE_LENGTH", ""], ["PUSH_ZERO_GUARDED", ""],
+    ["PUSH_ZERO_GUARDED", ""], ["SKIP_IF_ROOM", ""], ["LOCAL_SET", "B"],
+    ["JUMP_ZERO", "h"], ["LOCAL_GET", "B"], ["XOR_I32", ""]
+  ],
+  "sample_overrides": [
+    32, 46, 140, 225, 4, 8, 31, 85, 11, 228, 227, 68,
+    62, 211, 96, 199, 87, 67, 7, 224, 226, 205, 47, 88
+  ],
+  "fallback_by_opcode_mod_6": [
+    "XOR_TOP_5A_IF_PRESENT", "DROP_IF_TWO", "SKIP", "PEEK_IDENTITY",
+    "PUSH_ZERO_GUARDED", "SKIP_IF_ROOM"
+  ],
+  "native": {
+    "0": "REPLACE_WITH_EMPTY_BYTES",
+    "1": "ALLOCATE_LENGTH_DIV_4",
+    "2": "MAKE_BOOK_FROM_CURRENT_DLL",
+    "3": "READ_BOOK_INDEX_RESOURCE",
+    "4": "XOR_FOLD_KEY_AND_LOAD_ASSEMBLY",
+    "5": "READ_I32_LE",
+    "6": "DECRYPT_STRING_TABLE",
+    "7": "DECODE_UTF8_TABLE"
+  }
+}

@@ -1,0 +1,101 @@
+title: PavinLoader named project kit launch
+id: 4fd4e115-8974-47de-8bf6-6d924f3db81e
+status: experimental
+description: Detects either named PavinLoader executable with the corresponding project filename.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    novos:
+        Image|endswith: '\NovosUpdater.exe'
+        CommandLine|contains|all:
+            - 'NovosUpdater.csproj'
+            - '/nodereuse:false'
+    filecontroller:
+        Image|endswith: '\FileController.exe'
+        CommandLine|contains: 'FileController.csproj'
+    condition: novos or filecontroller
+falsepositives:
+    - Benign software using the same executable and project names
+level: medium
+tags:
+    - attack.defense-evasion
+    - attack.t1127.001
+---
+title: MSBuild project in a user-writable location with node reuse disabled
+id: e56459de-820d-401e-a85d-6cb7aa3d6bea
+status: experimental
+description: Hunt for MSBuild launched with a C# project argument containing an AppData Local or Downloads path.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    original:
+        OriginalFileName: 'MSBuild.exe'
+    image:
+        Image|endswith: '\MSBuild.exe'
+    flag:
+        CommandLine|contains: '/nodereuse:false'
+    project:
+        CommandLine|re: '(?i)\\(?:AppData\\Local|Downloads)\\[^"\r\n]*\.csproj(?:["\s]|$)'
+    condition: (original or image) and flag and project
+falsepositives:
+    - Legitimate builds under a user profile, including developer and CI jobs
+level: low
+tags:
+    - attack.defense-evasion
+    - attack.t1127.001
+---
+title: PavinLoader embedded stage-2 domain lookup
+id: 553c50cc-ead9-4c7e-a37f-0b2721644e4c
+status: experimental
+description: Matches the 17 distinct stage hosts decoded from WriterProxy and DepartmentStore.
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName:
+            - vutostio.cfd
+            - crepiehumru.lol
+            - kenpousland.cfd
+            - dafoogrupa.blog
+            - lourohamiv.blog
+            - tewiascomp.blog
+            - docardebiary.blog
+            - koabarpex.blog
+            - skeegulduz.blog
+            - loadraze.blog
+            - viemibog.blog
+            - foutrizek.blog
+            - bestulsouv.blog
+            - leersasulabs.blog
+            - gremcako.blog
+            - mespuziot.blog
+            - linsaiblerk.blog
+    condition: selection
+falsepositives:
+    - Threat research or automated IOC enrichment
+level: high
+tags:
+    - attack.command-and-control
+    - attack.t1071.004
+---
+title: PavinLoader embedded stage-2 request path
+id: 6f799c46-b276-4a6f-9659-2bd277e6ea9e
+status: experimental
+description: Matches either embedded build's stage request using the exact path field of a decrypted HTTP request.
+logsource:
+    category: proxy
+detection:
+    selection:
+        cs-uri-stem:
+            - '/7uVk3/get/UnsolarBarkhan_51daf77b.js'
+            - '/5C4NX/get/FiastZunpaest_bbecf478.js'
+    condition: selection
+falsepositives:
+    - Threat research or automated IOC enrichment
+level: high
+tags:
+    - attack.command-and-control
+    - attack.t1071.001

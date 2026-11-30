@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+bin/
+obj/
+build/
+dist/
+out/
+*.inert
+*.dll
+*.exe
+*.zip
+*.gz
+*.lst
+*.tsv
+model.json
+
+# local development only (tests, CI), never published
+dev/

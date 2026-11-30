@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pavinloader-toolkit"
+version = "0.1.0"
+description = "Static analysis and detection tools for PavinLoader"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "dncil==1.0.2",
+    "dnfile==0.15.1",
+    "pefile==2024.8.26",
+    "pycryptodome==3.23.0",
+]
+
+
+[project.scripts]
+pavin-inno = "stage1.inno.extract_inno:main"
+pavin-rebus = "stage1.rebus.rebus_unpack:main"
+pavin-rebus-profile = "stage1.rebus.rebus_profile:main"
+pavin-rebus-vm = "stage1.rebus.stage1_vm:main"
+pavin-phonenumbers = "stage1.phonenumbers.__main__:main"
+pavin-inventory = "stage1.rebus.inventory:main"
+pavin-typediff = "stage1.rebus.typediff:main"
+pavin-sgk = "stage1.rebus.sgk_strings:main"
+pavin-inspect-il = "stage1.phonenumbers.inspect_il:main"
+pavin-lift = "stage2.devirt.lift:main"
+pavin-verify-lift = "stage2.devirt.verify:main"
+pavin-config = "stage2.config.extract:main"
+pavin-verify-config = "stage2.config.verify:main"
+
+[tool.setuptools.packages.find]
+include = ["stage1*", "stage2*"]
+
+[tool.setuptools.package-data]
+"stage1.rebus" = ["*.json"]
+"stage1.phonenumbers" = ["*.json"]
+"stage2.config" = ["*.json"]
